@@ -1,0 +1,396 @@
+:root {
+  --ink: #273247;
+  --paper: #fffdf7;
+  --paper-shadow: #e7dfd0;
+  --cobalt: #3e5ba9;
+  --cobalt-dark: #2c478c;
+  --coral: #e86b5d;
+  --gold: #f2bd55;
+  --wash: #f6f4ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--wash);
+  background-image: radial-gradient(rgba(39, 50, 71, 0.08) 0.8px, transparent 0.8px);
+  background-size: 7px 7px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 56px 24px;
+  overflow: hidden;
+}
+
+.generator {
+  width: min(100%, 670px);
+  position: relative;
+}
+
+.generator::before,
+.generator::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.generator::before {
+  width: 130px;
+  height: 130px;
+  background: var(--gold);
+  top: 12px;
+  right: -98px;
+}
+
+.generator::after {
+  width: 84px;
+  height: 84px;
+  background: var(--coral);
+  bottom: 46px;
+  left: -76px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--cobalt);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(55px, 10vw, 82px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.intro {
+  max-width: 430px;
+  margin: 18px 0 28px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.controls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 37px;
+}
+
+.name-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.name-field span {
+  display: block;
+  margin: 0 0 7px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  outline: none;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus {
+  border-color: var(--cobalt);
+  box-shadow: 4px 4px 0 var(--gold);
+}
+
+button {
+  min-height: 49px;
+  padding: 0 20px;
+  border: 2px solid var(--cobalt-dark);
+  border-radius: 2px;
+  color: white;
+  background: var(--cobalt);
+  box-shadow: 4px 4px 0 var(--cobalt-dark);
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  background: var(--cobalt-dark);
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cobalt-dark);
+}
+
+button span {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 20px;
+  line-height: 0;
+  vertical-align: -2px;
+}
+
+.note {
+  position: relative;
+  min-height: 330px;
+  padding: 47px 62px 45px 83px;
+  overflow: hidden;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    rgba(63, 91, 169, 0.16) 34px,
+    transparent 35px
+  );
+  box-shadow: 12px 13px 0 var(--paper-shadow);
+  transform: rotate(-1deg);
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54px;
+  width: 1px;
+  background: rgba(232, 107, 93, 0.38);
+}
+
+.note::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 42px;
+  top: -17px;
+  right: 42px;
+  background: rgba(242, 189, 85, 0.72);
+  box-shadow: 0 1px 2px rgba(39, 50, 71, 0.14);
+  transform: rotate(3deg);
+}
+
+.note-punches {
+  position: absolute;
+  top: 58px;
+  left: 15px;
+  display: grid;
+  gap: 57px;
+}
+
+.note-punches i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--wash);
+  box-shadow: inset 1px 1px 2px rgba(39, 50, 71, 0.18);
+}
+
+.note p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.note-date {
+  margin-bottom: 18px !important;
+  font-size: 19px !important;
+  text-align: right;
+}
+
+.note-greeting {
+  margin-bottom: 19px !important;
+}
+
+.note-body {
+  min-height: 68px;
+  max-width: 460px;
+  font-size: 31px !important;
+  font-weight: 600 !important;
+}
+
+.note-closing {
+  margin-top: 20px !important;
+}
+
+.signature {
+  margin-top: 18px !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  text-align: right;
+}
+
+.school-caption {
+  margin: 31px 0 0;
+  color: var(--cobalt);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.school-caption span {
+  margin: 0 7px;
+  color: var(--coral);
+}
+
+.info-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 43px;
+  min-height: 43px;
+  padding: 0;
+  border-radius: 50%;
+  font-family: "DM Mono", monospace;
+  font-size: 19px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(39, 50, 71, 0.45);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.info-modal {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 42px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 10px 10px 0 var(--gold);
+}
+
+.info-modal h2 {
+  margin: 0 0 18px;
+  font-family: "Caveat", cursive;
+  font-size: 46px;
+  line-height: 0.9;
+}
+
+.info-modal p:not(.eyebrow) {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.suggested-response {
+  margin-top: 21px !important;
+  padding-top: 21px;
+  border-top: 1px solid rgba(39, 50, 71, 0.25);
+  font-family: "Caveat", cursive;
+  font-size: 25px;
+  line-height: 1.25 !important;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: transparent;
+  color: var(--cobalt);
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    padding: 38px 19px;
+  }
+
+  .controls {
+    display: grid;
+    gap: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .note {
+    min-height: 365px;
+    padding: 44px 30px 35px 69px;
+    box-shadow: 8px 9px 0 var(--paper-shadow);
+  }
+
+  .note::before {
+    left: 45px;
+  }
+
+  .note::after {
+    right: 16px;
+  }
+
+  .note-punches {
+    left: 11px;
+  }
+
+  .note p {
+    font-size: 25px;
+  }
+
+  .note-body {
+    font-size: 28px !important;
+  }
+
+  .generator::before {
+    right: -67px;
+  }
+
+  .generator::after {
+    left: -54px;
+  }
+
+  .info-modal {
+    padding: 37px 27px 30px;
+  }
+}
